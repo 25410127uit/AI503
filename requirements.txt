@@ -1,0 +1,30 @@
+# Cac phien ban duoi day da duoc kiem chung tuong thich qua toan bo smoke-test
+# (data pipeline, huan luyen 4 kien truc, Grad-CAM, Attention Rollout, domain gap,
+# robustness, ablation, capture bias check, pytest suite). Pin chinh xac (==) thay vi
+# (>=) de tranh moi truong sau nay tu dong cai ban moi hon lam lech ket qua tai lap.
+#
+# LUU Y QUAN TRONG VE torch/torchvision TREN GOOGLE COLAB:
+# Colab da san co san torch+torchvision duoc bien dich khop voi driver GPU (T4) cua ho.
+# KHONG chay "pip install -r requirements.txt" nguyen ban tren Colab vi se cai de len
+# ban torch san co va co the lam mat tuong thich CUDA / tai lai wheel rat nang.
+# Tren Colab: BO QUA 2 dong torch/torchvision ben duoi (comment lai hoac xoa truoc khi
+# cai), chi cai cac thu vien con lai. Kiem tra phien ban torch san co bang:
+#     python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+torch==2.13.0          # BO QUA dong nay tren Colab (dung ban torch+CUDA co san)
+torchvision==0.28.0     # BO QUA dong nay tren Colab (dung ban co san, khop voi torch)
+timm==1.0.28
+scikit-learn==1.8.0
+pandas==3.0.2
+numpy==2.4.4
+matplotlib==3.10.8
+seaborn==0.13.2
+pillow==12.1.1
+opencv-python==4.13.0.92
+albumentations==2.0.8
+shap==0.52.0
+streamlit==1.59.2
+PyYAML==6.0.3
+tqdm==4.68.4
+
+# --- Chi can khi phat trien/kiem thu, khong bat buoc de chay pipeline ---
+pytest==9.1.1

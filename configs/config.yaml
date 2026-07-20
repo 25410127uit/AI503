@@ -1,0 +1,71 @@
+# =============================================================
+# Cau hinh chung cho toan bo pipeline
+# De tai: Phat hien va phan loai benh cay trong qua anh la
+#         su dung Deep Learning (CNN / ResNet50 / EfficientNet-B0 / ViT-B16)
+# =============================================================
+
+seed: 42
+
+paths:
+  plantvillage_root: "data/raw/plantvillage"       # thu muc goc, moi lop la 1 folder con
+  plantdoc_root: "data/raw/plantdoc"                # thu muc goc PlantDoc (cung dinh dang)
+  splits_dir: "data/splits"                          # noi luu cac file csv train/val/test
+  checkpoints_dir: "checkpoints"
+  results_dir: "results"
+  class_mapping_csv: "data/splits/class_mapping_pv_pd.csv"
+
+data:
+  image_size: 224
+  batch_size: 32
+  num_workers: 4
+  val_ratio: 0.15
+  test_ratio: 0.15
+  # nhom theo cay/la goc: ten file anh PlantVillage co dang
+  # "<class>___<base_id>_<aug_idx>.jpg" -> group_key = base_id
+  group_regex: '^(?P<base_id>.+?)(?:_\d+)?\.(jpg|jpeg|png|JPG|JPEG|PNG)$'
+
+augmentation:
+  horizontal_flip: 0.5
+  vertical_flip: 0.2
+  rotation_degrees: 20
+  brightness_contrast: 0.3
+  gaussian_blur_prob: 0.1
+  coarse_dropout_prob: 0.15
+
+training:
+  epochs: 30
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw
+  scheduler: cosine
+  warmup_epochs: 2
+  early_stopping_patience: 6
+  use_focal_loss: true
+  focal_gamma: 2.0
+  amp: true              # mixed precision, quan trong khi chay tren Colab T4
+  label_smoothing: 0.05
+
+models:
+  - name: cnn_baseline
+    type: cnn_baseline
+    pretrained: false
+  - name: resnet50
+    type: resnet50
+    pretrained: true
+  - name: efficientnet_b0
+    type: efficientnet_b0
+    pretrained: true
+  - name: vit_b16
+    type: vit_b16
+    pretrained: true
+
+robustness:
+  corruptions: [gaussian_blur, gaussian_noise, brightness_down, brightness_up, occlusion]
+  severities: [1, 2, 3]
+
+explain:
+  gradcam_models: [cnn_baseline, resnet50, efficientnet_b0]
+  attention_rollout_models: [vit_b16]
+  shap_enabled: false
+  shap_background_samples: 50
+  shap_test_samples: 20
